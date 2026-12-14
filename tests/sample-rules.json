@@ -1,0 +1,63 @@
+[
+ {
+  "Name": "native yes",
+  "WindowTitle": "Customizer Test Target",
+  "OriginalText": "Evet",
+  "NewText": "Yes (changed)",
+  "Method": "Native"
+ },
+ {
+  "Name": "native no+enable",
+  "WindowTitle": "Customizer Test Target",
+  "OriginalText": "Hayır",
+  "NewText": "No, enabled",
+  "Method": "Native",
+  "Commands": "Enable"
+ },
+ {
+  "Name": "label",
+  "WindowTitle": "Customizer Test Target",
+  "OriginalText": "Classic label text",
+  "NewText": "Label changed natively",
+  "Method": "Native"
+ },
+ {
+  "Name": "ocr title",
+  "WindowTitle": "Customizer Test Target",
+  "OriginalText": "Painted Hello World",
+  "NewText": "Merhaba Dünya!",
+  "Method": "Ocr"
+ },
+ {
+  "Name": "ocr part",
+  "WindowTitle": "Customizer Test Target",
+  "OriginalText": "Ready",
+  "TextMatch": "Contains",
+  "Action": "ReplaceMatch",
+  "NewText": "Done",
+  "Method": "Ocr"
+ },
+ {
+  "Name": "web heading",
+  "WindowTitle": "Customizer Web Test*",
+  "OriginalText": "Welcome to the test page",
+  "NewText": "Test sayfasına hoş geldiniz",
+  "Method": "Accessibility"
+ },
+ {
+  "Name": "web button",
+  "WindowTitle": "Customizer Web Test*",
+  "OriginalText": "Download now",
+  "NewText": "Şimdi indir",
+  "Method": "Auto"
+ },
+ {
+  "Name": "web price part",
+  "WindowTitle": "Customizer Web Test*",
+  "OriginalText": "49 USD",
+  "TextMatch": "Contains",
+  "Action": "ReplaceMatch",
+  "NewText": "1.999 TL",
+  "Method": "Auto"
+ }
+]

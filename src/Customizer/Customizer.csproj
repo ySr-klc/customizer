@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>customizer.ico</ApplicationIcon>
+    <AssemblyName>Customizer</AssemblyName>
+    <RootNamespace>Customizer</RootNamespace>
+    <Product>Customizer 2.0</Product>
+    <Version>2.0.0</Version>
+    <Description>Change the text of controls and labels in other programs' windows.</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- Sign the output with the LocalDevCert certificate after every build and publish. -->
+  <PropertyGroup>
+    <SignScript>$(MSBuildThisFileDirectory)..\..\tools\sign.ps1</SignScript>
+  </PropertyGroup>
+  <Target Name="SignBuildOutput" AfterTargets="Build" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(SignScript)&quot; -Folder &quot;$(OutDir.TrimEnd('\'))&quot;" />
+  </Target>
+  <Target Name="SignPublishOutput" AfterTargets="Publish" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(SignScript)&quot; -Folder &quot;$(PublishDir.TrimEnd('\'))&quot;" />
+  </Target>
+
+</Project>

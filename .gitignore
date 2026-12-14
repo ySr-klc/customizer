@@ -1,0 +1,13 @@
+bin/
+obj/
+publish/
+dist/
+.vs/
+*.user
+*.suo
+# Personal data that Customizer writes next to the exe
+rules.json
+settings.json
+customizer.log
+*.broken-*
+!tests/sample-rules.json
